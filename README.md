@@ -1,56 +1,51 @@
-# 🛒 OmniMarket
+# Omni-Api — Backend do OmniMarket
 
-> Projeto de Trabalho de Conclusão de Curso (TCC) - Curso Técnico em Desenvolvimento de Sistemas - ETEC
+API do projeto acadêmico **OmniMarket**, marketplace desenvolvido como TCC do curso Técnico em Desenvolvimento de Sistemas na ETEC Professor Horácio Augusto da Silveira.
 
-![Status](https://img.shields.io/badge/Status-Em_Desenvolvimento-yellow) ![Versão](https://img.shields.io/badge/Versão-1.0.0-blue)
+Este repositório contém uma versão independente do backend. A solução integrada com frontend, backend e documentação está em [Omnimarket](https://github.com/Lschanhi/Omnimarket).
 
-## 📄 Descrição do Projeto
+## Recursos
 
-O **OmniMarket** é uma plataforma de e-commerce do tipo *peer-to-peer* (P2P), desenvolvida com o objetivo de democratizar o comércio online, conectando diretamente vendedores e compradores em um ambiente seguro, intuitivo e escalável.
+- Autenticação JWT, gestão de usuários e endereços.
+- Catálogo de produtos, lojas, carrinho e pedidos.
+- Rotinas financeiras e geração de comprovantes PDF (de caráter informativo).
+- Persistência de dados relacionais, migrations e projeto de testes.
+- Integração com Azure Blob Storage.
 
-Diferente de marketplaces tradicionais centralizados, nossa proposta foca em criar um ecossistema onde qualquer usuário pode criar sua própria vitrine virtual e gerenciar seus produtos com facilidade, reduzindo barreiras de entrada para pequenos empreendedores.
+## Tecnologias
 
-### 🎯 Objetivos do TCC
+ASP.NET Core 9 · C# · Entity Framework Core 9 · SQL Server · JWT · Swagger/OpenAPI · QuestPDF · Azure Blob Storage.
 
-Este projeto tem como finalidade acadêmica demonstrar a aplicação prática dos conhecimentos adquiridos durante o curso técnico, com ênfase em:
+## Estrutura
 
-*   **Desenvolvimento Full-Stack:** Integração completa entre interfaces modernas (Frontend) e lógica de negócios robusta (Backend).
-*   **Arquitetura em Nuvem:** Implementação e hospedagem de serviços utilizando Microsoft Azure.
-*   **Integração de Sistemas:** Criação de APIs RESTful para comunicação eficiente entre aplicações web e mobile.
-*   **Gestão de Dados:** Modelagem e manipulação segura de dados relacionais.
+| Pasta | Responsabilidade |
+| --- | --- |
+| `Controllers/` | Endpoints HTTP |
+| `Services/` | Lógica de negócio |
+| `Models/` | Modelos de domínio e dados |
+| `Data/`, `Migrations/`, `Database/` | Persistência e scripts SQL |
+| `Omnimarket.Api.Tests/` | Testes automatizados |
 
-### 🛠️ Solução Técnica
+## Executar localmente
 
-A plataforma foi construída sobre o ecossistema .NET, garantindo alta performance e segurança. A arquitetura da solução está dividida em:
+Requisitos: SDK .NET 9 e instância SQL Server exclusiva para desenvolvimento. Antes de compilar e executar, configure a conexão de desenvolvimento e os parâmetros de autenticação por variáveis de ambiente ou armazenamento seguro de segredos. Não use credenciais reais em arquivos versionados.
 
-*   **Backend:** API robusta construída em **C#** e **.NET 9**, responsável por todas as regras de negócio, autenticação e processamento de transações. Utiliza **Entity Framework Core** para uma camada de acesso a dados otimizada.
-*   **Frontend Web:** Interface responsiva desenvolvida com **HTML5**, **CSS3** e **JavaScript**, focada na experiência do usuário (UX) e acessibilidade.
-*   **Mobile:** Aplicação nativa multiplataforma desenvolvida em **.NET MAUI**, estendendo o alcance do marketplace para dispositivos móveis.
-*   **Banco de Dados:** **SQL Server** hospedado no Azure, garantindo integridade e disponibilidade das informações.
+```bash
+git clone https://github.com/Lschanhi/Omni-Api.git
+cd Omni-Api
+dotnet restore Omnimarket.Api.sln
+dotnet build Omnimarket.Api.sln
+dotnet test Omnimarket.Api.sln
+dotnet run --project OmniMarket.API.csproj
+```
 
-### 🚀 Funcionalidades Principais
+Revise as configurações de banco e serviços externos antes de executar testes.
 
-*   **Gestão de Usuários:** Cadastro seguro, login e perfis personalizados para compradores e vendedores.
-*   **Catálogo Dinâmico:** Listagem de produtos com busca avançada e filtros por categoria.
-*   **Carrinho de Compras:** Sistema de gestão de pedidos e checkout simplificado.
-*   **Painel do Vendedor:** Dashboard para cadastro de produtos, controle de estoque e visualização de vendas.
-*   **Comprovante de Venda em PDF:** O OmniMarket gera um comprovante de venda em PDF para auxiliar compradores e vendedores no acompanhamento das transações. O documento possui caráter informativo e não substitui nota fiscal.
-*   **Recibos Sob Demanda com Snapshot:** Os recibos são gerados sob demanda a partir dos dados congelados no pedido. Isso evita armazenamento desnecessário de arquivos e garante que o comprovante mantenha as informações da venda no momento da compra.
+## Links
 
----
+- [Projeto integrado](https://github.com/Lschanhi/Omnimarket)
+- [Frontend independente](https://github.com/Lschanhi/Omni-Web)
+- [Documentação financeira](README_FINANCEIRO_TCC.md)
+- [Documentação de arquitetura](https://github.com/Lschanhi/Omnimarket/blob/main/docs/ARQUITETURA.md)
 
-### 🎓 Informações Acadêmicas
-
-**Instituição:** ETEC PROFESSOR HORÁCIO AUGUSTO DA SILVEIRA
-**Curso:** Técnico em Desenvolvimento de Sistemas
-**Semestre:** 3º Semestre / 2026
-
-**Equipe de Desenvolvimento:**
-*   [Seu Nome]
-*   [Nome do Integrante 2]
-*   [Nome do Integrante 3]
-
-**Orientador:** Prof. [Nome do Professor]
-
----
-*Este projeto é estritamente educacional e faz parte dos requisitos para obtenção do título de Técnico em Desenvolvimento de Sistemas.*
+Projeto acadêmico desenvolvido em equipe. O fluxo de deploy para Azure está configurado no GitHub Actions; alterações na branch `main` podem iniciar a publicação.
